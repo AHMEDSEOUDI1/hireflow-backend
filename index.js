@@ -3,6 +3,8 @@ const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
 const cors = require('cors');
 
+const authRouter = require('./routes/authRoutes');
+
 // Create an instance of the Express application
 const app = express();
 
@@ -13,6 +15,13 @@ const limiter = rateLimit({
   message: 'Too many requests from this IP, please try again later.'
 });
 
+// Stricter limit for login and register (slows down password guessing)
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 10, // Limit each IP to 10 login / register requests per windowMs
+  message: 'Too many login attempts, please try again later.'
+});
+
 // Use middleware to parse JSON data from request bodies
 app.use(express.json());
 app.use(cors({
@@ -21,6 +30,10 @@ app.use(cors({
 }));
 app.use(cookieParser());
 app.use(limiter); // Apply rate limiting to all requests
+app.use('/api/v1/auth/login', authLimiter);
+app.use('/api/v1/auth/register', authLimiter);
+
+app.use('/api/v1/auth', authRouter);
 
 module.exports = {
   app,
