@@ -4,6 +4,8 @@ const rateLimit = require('express-rate-limit');
 const cors = require('cors');
 
 const authRouter = require('./routes/authRoutes');
+const profileRouter = require('./routes/profileRoutes');
+const userRouter = require('./routes/userRoutes');
 const jobRouter = require('./routes/jobRoutes');
 const applicationRouter = require('./routes/applicationRoutes');
 
@@ -36,6 +38,8 @@ app.use('/api/v1/auth/login', authLimiter);
 app.use('/api/v1/auth/register', authLimiter);
 
 app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/profile', profileRouter);
+app.use('/api/v1/users', userRouter);
 app.use('/api/v1/jobs', jobRouter);
 app.use('/api/v1/applications', applicationRouter);
 
