@@ -5,6 +5,7 @@ const cors = require('cors');
 
 const authRouter = require('./routes/authRoutes');
 const jobRouter = require('./routes/jobRoutes');
+const applicationRouter = require('./routes/applicationRoutes');
 
 // Create an instance of the Express application
 const app = express();
@@ -36,6 +37,7 @@ app.use('/api/v1/auth/register', authLimiter);
 
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/jobs', jobRouter);
+app.use('/api/v1/applications', applicationRouter);
 
 module.exports = {
   app,
