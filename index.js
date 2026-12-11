@@ -4,6 +4,7 @@ const rateLimit = require('express-rate-limit');
 const cors = require('cors');
 
 const authRouter = require('./routes/authRoutes');
+const jobRouter = require('./routes/jobRoutes');
 
 // Create an instance of the Express application
 const app = express();
@@ -34,6 +35,7 @@ app.use('/api/v1/auth/login', authLimiter);
 app.use('/api/v1/auth/register', authLimiter);
 
 app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/jobs', jobRouter);
 
 module.exports = {
   app,
