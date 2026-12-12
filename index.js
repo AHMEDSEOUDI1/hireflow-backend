@@ -9,6 +9,7 @@ const userRouter = require('./routes/userRoutes');
 const jobRouter = require('./routes/jobRoutes');
 const applicationRouter = require('./routes/applicationRoutes');
 const adminRouter = require('./routes/adminRoutes');
+const countdownRouter = require('./routes/countdownRoutes');
 
 // Create an instance of the Express application
 const app = express();
@@ -44,6 +45,7 @@ app.use('/api/v1/users', userRouter);
 app.use('/api/v1/jobs', jobRouter);
 app.use('/api/v1/applications', applicationRouter);
 app.use('/api/v1/admin', adminRouter);
+app.use('/api/v1/countdown', countdownRouter);
 
 module.exports = {
   app,
