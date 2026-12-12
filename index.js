@@ -8,6 +8,7 @@ const profileRouter = require('./routes/profileRoutes');
 const userRouter = require('./routes/userRoutes');
 const jobRouter = require('./routes/jobRoutes');
 const applicationRouter = require('./routes/applicationRoutes');
+const adminRouter = require('./routes/adminRoutes');
 
 // Create an instance of the Express application
 const app = express();
@@ -42,6 +43,7 @@ app.use('/api/v1/profile', profileRouter);
 app.use('/api/v1/users', userRouter);
 app.use('/api/v1/jobs', jobRouter);
 app.use('/api/v1/applications', applicationRouter);
+app.use('/api/v1/admin', adminRouter);
 
 module.exports = {
   app,
